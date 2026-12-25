@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-white: #ffffff;
+  --color-ice: #eef4f9;
+  --color-sapphire: #1f5a96;
+  --color-sapphire-dark: #18497b;
+  --color-navy: #12233d;
+  --color-navy-soft: #1b3152;
+  --color-sky: #a9cfea;
+  --color-ink: #12233d;
+  --color-ink-muted: #465a75;
+  --color-ink-subtle: #647791;
+  --color-line: #dce7f2;
+  --radius-card: 16px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-navy);
+    background-color: var(--color-white);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #ffffff;
+    color: #12233d;
+    overflow-x: clip;
+  }
+
+  a,
+  button,
+  [role="button"],
+  select,
+  summary,
+  input[type="submit"],
+  input[type="button"],
+  input[type="checkbox"],
+  input[type="radio"],
+  label[for] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Full-width responsive gutter */
+.page-gutter {
+  padding-inline: clamp(16px, 4vw, 80px);
+}
+
+/* Custom thin scrollbar (WebKit first, standard fallback only where unsupported) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eef4f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b6cee2;
+  border-radius: 9999px;
+  border: 2px solid #eef4f9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1f5a96;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #b6cee2 #eef4f9;
+  }
+}
+
+/* Soft sky hero gradient */
+.hero-sky-bg {
+  background: linear-gradient(
+    180deg,
+    #d6e8f6 0%,
+    #e6f0f8 38%,
+    #eef4f9 72%,
+    #ffffff 100%
+  );
+}
+
+/* Soft architectural shadows */
+.shadow-soft {
+  box-shadow: 0 10px 30px -12px rgba(18, 35, 61, 0.08),
+    0 2px 8px -2px rgba(18, 35, 61, 0.04);
+}
+
+.shadow-soft-lg {
+  box-shadow: 0 22px 50px -20px rgba(18, 35, 61, 0.14),
+    0 4px 16px -6px rgba(18, 35, 61, 0.06);
+}
+
+.shadow-float {
+  box-shadow: 0 16px 40px -14px rgba(18, 35, 61, 0.16),
+    0 4px 12px -4px rgba(18, 35, 61, 0.05);
+}
+
+/* Entrance animation: fade and rise 24px, 0.5s, once */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Gentle floating drift for hero accent cards */
+@keyframes gentleDriftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes gentleDriftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 9px, 0);
+  }
+}
+
+.drift-a {
+  animation: gentleDriftA 7s ease-in-out infinite;
+}
+
+.drift-b {
+  animation: gentleDriftB 8.5s ease-in-out infinite;
+}
+
+/* Property card hover polish */
+.property-card {
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.property-card:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 20px 44px -18px rgba(18, 35, 61, 0.14),
+    0 4px 12px -4px rgba(18, 35, 61, 0.05);
+}
+
+.property-card .property-image {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.property-card:hover .property-image {
+  transform: scale(1.04);
+}
+
+.property-card .property-arrow {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.property-card:hover .property-arrow {
+  transform: translate3d(4px, 0, 0);
+}
+
+/* Smooth CSS accordion */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Drawer / modal transitions */
+.drawer-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.drawer-backdrop[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer-right {
+  transform: translate3d(100%, 0, 0);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.drawer-right[data-open="true"] {
+  transform: translate3d(0, 0, 0);
+}
+
+.drawer-bottom {
+  transform: translate3d(0, 100%, 0);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.drawer-bottom[data-open="true"] {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .drift-a,
+  .drift-b {
+    animation: none;
+  }
+
+  .property-card,
+  .property-card .property-image,
+  .property-card .property-arrow,
+  .accordion-panel,
+  .drawer-backdrop,
+  .drawer-right,
+  .drawer-bottom {
+    transition: none;
+  }
+
+  .property-card:hover {
+    transform: none;
+  }
+
+  .property-card:hover .property-image {
+    transform: none;
+  }
+}
